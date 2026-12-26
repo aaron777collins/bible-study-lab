@@ -2,7 +2,7 @@ import { Link } from "react-router";
 import { Page } from "@/components/Page";
 import { useDocumentTitle } from "@/hooks/useDocumentTitle";
 
-const SOURCES: { name: string; use: string; license: string; href: string; note?: string }[] = [
+const SOURCES: { name: string; use: string; license: string; href: string; note?: string; licenseFile?: boolean }[] = [
   { name: "King James Version (1769 text, with Strong's numbers)", use: "Bible text, red letters, original word study", license: "Public domain", href: "https://ebible.org/find/details.php?id=eng-kjv2006", note: "Outside the United Kingdom. In the UK the Crown holds letters patent over printing." },
   { name: "World English Bible", use: "Bible text, red letters, footnotes", license: "Public domain", href: "https://ebible.org/find/details.php?id=engwebp", note: "\"World English Bible\" is a trademark. The text is not changed here." },
   { name: "American Standard Version (1901)", use: "Bible text", license: "Public domain", href: "https://ebible.org/find/details.php?id=eng-asv" },
@@ -11,7 +11,9 @@ const SOURCES: { name: string; use: string; license: string; href: string; note?
   { name: "OpenBible.info topical Bible scores", use: "Topics and the verse of the day", license: "Creative Commons Attribution 4.0", href: "https://www.openbible.info/topics/" },
   { name: "Strong's dictionaries, Open Scriptures edition", use: "Hebrew and Greek word study", license: "Creative Commons Attribution-ShareAlike (the underlying Strong's text of 1890 and 1894 is public domain)", href: "https://github.com/openscriptures/strongs", note: "The dictionary files in this app are shared under the same license. Prepared by Ulrik Petersen, David Troidl and others." },
   { name: "M'Cheyne reading calendar (1842)", use: "One of the reading plans", license: "Public domain", href: "https://en.wikipedia.org/wiki/Robert_Murray_M%27Cheyne" },
-  { name: "Gentium Book Plus, Atkinson Hyperlegible Next, Noto Serif Hebrew", use: "Fonts, bundled with the app", license: "SIL Open Font License", href: "https://openfontlicense.org/" },
+  { name: "Gentium Book Plus", use: "Font, bundled with the app", license: "SIL Open Font License 1.1", href: `${import.meta.env.BASE_URL}licenses/gentium-book-plus-OFL.txt`, note: "Copyright (c) 2003-2022 SIL International.", licenseFile: true },
+  { name: "Atkinson Hyperlegible Next", use: "Font, bundled with the app", license: "SIL Open Font License 1.1", href: `${import.meta.env.BASE_URL}licenses/atkinson-hyperlegible-next-OFL.txt`, note: "Copyright 2020-2024 The Atkinson Hyperlegible Next Project Authors.", licenseFile: true },
+  { name: "Noto Serif Hebrew", use: "Font, bundled with the app", license: "SIL Open Font License 1.1", href: `${import.meta.env.BASE_URL}licenses/noto-serif-hebrew-OFL.txt`, note: "Copyright 2022 The Noto Project Authors.", licenseFile: true },
 ];
 
 export function Component() {
@@ -35,9 +37,9 @@ export function Component() {
           <ul className="grid gap-3">
             {SOURCES.map((s) => (
               <li key={s.name} className="rounded-md border bg-surface p-3">
-                <p className="font-semibold"><a href={s.href} rel="noreferrer">{s.name}</a></p>
+                <p className="font-semibold">{s.licenseFile ? s.name : <a href={s.href} rel="noreferrer">{s.name}</a>}</p>
                 <p className="text-sm">{s.use}</p>
-                <p className="text-sm text-muted-foreground">License: {s.license}.{s.note ? ` ${s.note}` : ""}</p>
+                <p className="text-sm text-muted-foreground">License: {s.license}.{s.note ? ` ${s.note}` : ""}{s.licenseFile ? <> <a href={s.href} rel="noreferrer">Read the licence file</a>.</> : null}</p>
               </li>
             ))}
           </ul>
